@@ -8,6 +8,7 @@ Pagina's worden gebouwd met `python3 build.py`. Pas teksten en gegevens aan in `
 - `assets/css/site.css`: alle opmaak
 - `assets/js/site.js`: menu, hero-diavoorstelling, inschuiven en contactformulier (opent een mail aan het algemene adres)
 - `assets/foto/`: beelden en het logo
+- `assets/foto/1200/`: dezelfde foto's op 1200 px breed voor telefoons. `build.py` gebruikt ze automatisch als ze bestaan; zet bij een nieuwe grote foto ook een 1200 px-versie (JPEG, kwaliteit ±82) in deze map
 
 ## Nieuws toevoegen
 
