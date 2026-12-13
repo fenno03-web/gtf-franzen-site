@@ -248,7 +248,7 @@ PROJECTEN = [
      'nl': 'Omroep langs het parcours', 'de': 'Beschallung entlang der Strecke', 'en': 'Public address along the course'},
     {'naam': 'Oud Limburgs Schuttersfeest', 'jaar': '2024', 'img': 'ols.jpg',
      'nl': 'Omroep over het terrein en op de jurywagens', 'de': 'Beschallung über das Gelände und auf den Jurywagen', 'en': 'Public address across the site and on the jury vehicles'},
-    {'naam': 'Sportclub’25 · 100 jaar', 'jaar': '2025', 'img': 'sc-goud.jpg',
+    {'naam': {'nl': 'Sportclub’25 · 100 jaar', 'de': 'Sportclub’25 · 100 Jahre', 'en': 'Sportclub’25 · 100 years'}, 'jaar': '2025', 'img': 'sc-goud.jpg',
      'nl': 'Live productie', 'de': 'Live-Produktion', 'en': 'Live production'},
     {'naam': 'BVV Kalk aan de Books', 'jaar': '—', 'img': None,
      'nl': 'Live productie', 'de': 'Live-Produktion', 'en': 'Live production'},
@@ -266,9 +266,9 @@ UITGELICHT = [('300+', {'nl': 'Omroephoorns', 'de': 'Hornlautsprecher', 'en': 'H
 # Verhuurcatalogus: selectie uit de eigen voorraad (zonder kabels, kleine accessoires en flightcases)
 CATALOGUS = [
     ('omroep', 'stack.jpg', {'nl': 'Omroep', 'de': 'Beschallung', 'en': 'Public address'}, [
-        ('Omroephoorns', {'nl': 'Meer dan 300 stuks', 'de': 'Über 300 Stück', 'en': 'More than 300'}),
-        ('100V-versterkers', {'nl': 'Voor omroep over lange afstanden', 'de': 'Für Beschallung über lange Strecken', 'en': 'For PA over long distances'}),
-        ('Speakermicrofoons', {'nl': 'Voor speaker en jury', 'de': 'Für Sprecher und Jury', 'en': 'For announcers and judges'})]),
+        ({'nl': 'Omroephoorns', 'de': 'Hornlautsprecher', 'en': 'Horn speakers'}, {'nl': 'Meer dan 300 stuks', 'de': 'Über 300 Stück', 'en': 'More than 300'}),
+        ({'nl': '100V-versterkers', 'de': '100-V-Verstärker', 'en': '100V amplifiers'}, {'nl': 'Voor omroep over lange afstanden', 'de': 'Für Beschallung über lange Strecken', 'en': 'For PA over long distances'}),
+        ({'nl': 'Speakermicrofoons', 'de': 'Sprechermikrofone', 'en': 'Announcer microphones'}, {'nl': 'Voor speaker en jury', 'de': 'Für Sprecher und Jury', 'en': 'For announcers and judges'})]),
     ('geluid', 'odin.jpg', {'nl': 'Geluid', 'de': 'Ton', 'en': 'Sound'}, [
         ('d&amp;b audiotechnik E8', {'nl': 'Fullrange-luidspreker', 'de': 'Fullrange-Lautsprecher', 'en': 'Full-range loudspeaker'}),
         ('Dynacord Cobra 4', {'nl': 'Top, PWH en FAR, met amprack', 'de': 'Top, PWH und FAR, mit Amp-Rack', 'en': 'Top, PWH and FAR, with amp rack'}),
@@ -279,8 +279,8 @@ CATALOGUS = [
         ('Dynacord M12 / AM12', {'nl': 'Podiummonitor', 'de': 'Bühnenmonitor', 'en': 'Stage monitor'}),
         ('ODIN SF-12A / SF-15A', {'nl': 'Sidefill', 'de': 'Sidefill', 'en': 'Side fill'}),
         ('Soundcraft Vi1', {'nl': 'Digitale mengtafel met glasvezel-stagebox', 'de': 'Digitalpult mit Glasfaser-Stagebox', 'en': 'Digital console with fibre stagebox'}),
-        ('Sennheiser draadloos', {'nl': 'Microfoons, headsets en antennes', 'de': 'Mikrofone, Headsets und Antennen', 'en': 'Microphones, headsets and antennas'}),
-        ('BSS DI-boxen', {'nl': 'DI', 'de': 'DI', 'en': 'DI'}),
+        ({'nl': 'Sennheiser draadloos', 'de': 'Sennheiser Funk', 'en': 'Sennheiser wireless'}, {'nl': 'Microfoons, headsets en antennes', 'de': 'Mikrofone, Headsets und Antennen', 'en': 'Microphones, headsets and antennas'}),
+        ({'nl': 'BSS DI-boxen', 'de': 'BSS DI-Boxen', 'en': 'BSS DI boxes'}, {'nl': 'DI', 'de': 'DI', 'en': 'DI'}),
         ('Showgear MAT-350', {'nl': 'Line-array-toren', 'de': 'Line-Array-Turm', 'en': 'Line array tower'})]),
     ('licht', 'sc-27.jpg', {'nl': 'Licht', 'de': 'Licht', 'en': 'Lighting'}, [
         ('Infinity Furion S601 / S201', {'nl': 'Profile moving heads', 'de': 'Profile Moving Heads', 'en': 'Profile moving heads'}),
@@ -311,7 +311,7 @@ CATALOGUS = [
         ('Showtec Wind-Up Lightstand', {'nl': 'Lichtstatief, 4 meter', 'de': 'Lichtstativ, 4 Meter', 'en': 'Lighting stand, 4 metres'}),
         ('Dynacord FG600', {'nl': 'Vliegframe', 'de': 'Flugrahmen', 'en': 'Fly frame'})]),
     ('infra', 'rack.jpg', {'nl': 'Data en infra', 'de': 'Daten und Infra', 'en': 'Data and infra'}, [
-        ('Glasvezel', {'nl': 'Op haspel', 'de': 'Auf Trommel', 'en': 'On drum'}),
+        ({'nl': 'Glasvezel', 'de': 'Glasfaser', 'en': 'Fibre'}, {'nl': 'Op haspel', 'de': 'Auf Trommel', 'en': 'On drum'}),
         ('CAT6', {'nl': 'Op haspel', 'de': 'Auf Trommel', 'en': 'On drum'}),
         ('Art-Net nodes', {'nl': '8 universes', 'de': '8 Universen', 'en': '8 universes'}),
         ('Pixelcontrollers', {'nl': 'Voor LED en pixelbars', 'de': 'Für LED und Pixelbars', 'en': 'For LED and pixel bars'})]),
@@ -674,8 +674,8 @@ def loc(v, lang):
 def jobs(lang):
     rows = ''
     for p in PROJECTEN:
-        ph = img(p['img'], lang, p['naam']) if p['img'] else f'<img class="lg" src="{rel(lang)}assets/foto/logo.png" alt="" loading="lazy">'
-        rows += f'<div class="job"><div class="ph">{ph}</div><h3>{p["naam"]}</h3><p>{p[lang]}</p><span class="m">{p["jaar"]}</span></div>'
+        ph = img(p['img'], lang, loc(p['naam'], lang)) if p['img'] else f'<img class="lg" src="{rel(lang)}assets/foto/logo.png" alt="" loading="lazy">'
+        rows += f'<div class="job"><div class="ph">{ph}</div><h3>{loc(p["naam"], lang)}</h3><p>{p[lang]}</p><span class="m">{p["jaar"]}</span></div>'
     return f'<div class="jobs rv">{rows}</div>'
 
 
@@ -828,7 +828,7 @@ def verhuur(lang):
     side = ''.join(f'<a href="#{cid}"><span>{loc(naam, lang)}</span><span class="m">{len(items)}</span></a>' for cid, _, naam, items in CATALOGUS)
     cats = ''
     for i, (cid, im, naam, items) in enumerate(CATALOGUS):
-        rows = ''.join(f'''<li><div><b>{n}</b><span>{loc(o, lang)}</span></div><button type="button" class="add" data-item="{escape(strip_tags(n))}" aria-pressed="false"><span class="on">{c["op"]}</span><span class="off">+ {c["voeg"]}</span></button></li>''' for n, o in items)
+        rows = ''.join(f'''<li><div><b>{loc(n, lang)}</b><span>{loc(o, lang)}</span></div><button type="button" class="add" data-item="{escape(strip_tags(loc(n, lang)))}" aria-pressed="false"><span class="on">{c["op"]}</span><span class="off">+ {c["voeg"]}</span></button></li>''' for n, o in items)
         cats += f'''<section class="ccat rv" id="{cid}">
     <header>{img(im, lang)}<div><span class="m red">{i + 1:02d} · {len(items)} {c["items"]}</span><h2 class="x">{loc(naam, lang)}</h2></div></header>
     <ul class="crows">{rows}</ul>
