@@ -493,10 +493,32 @@ def url(key, lang, frm):
     return rel(frm) + PREFIX[lang] + s
 
 
+def jpg_width(path):
+    """Breedte van een JPEG uit de header (zonder extra bibliotheken)."""
+    data = path.read_bytes()
+    i = 2
+    while i < len(data) - 9:
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(data[i + 7:i + 9], 'big')
+        i += 2 + int.from_bytes(data[i + 2:i + 4], 'big')
+    return 0
+
+
 def img(name, lang, alt='', cls='', eager=False):
     c = f' class="{cls}"' if cls else ''
     load = ' fetchpriority="high"' if eager else ' loading="lazy"'
-    return f'<img src="{rel(lang)}assets/foto/{name}" alt="{alt}"{c}{load} decoding="async">'
+    # Kleinere versie (1200 px breed) in assets/foto/1200/ voor telefoons, als die er is
+    small = ROOT / 'assets' / 'foto' / '1200' / name
+    srcset = ''
+    if small.exists():
+        w = jpg_width(ROOT / 'assets' / 'foto' / name)
+        if w > 1200:
+            srcset = f' srcset="{rel(lang)}assets/foto/1200/{name} 1200w, {rel(lang)}assets/foto/{name} {w}w" sizes="100vw"'
+    return f'<img src="{rel(lang)}assets/foto/{name}"{srcset} alt="{alt}"{c}{load} decoding="async">'
 
 
 def org(lang):
