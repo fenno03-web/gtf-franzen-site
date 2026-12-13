@@ -508,6 +508,24 @@ def jpg_width(path):
     return 0
 
 
+def img_size(path):
+    """Breedte en hoogte van een JPEG of PNG uit de header, voor width/height op <img>
+    (voorkomt verspringen tijdens het laden). (0, 0) als het niet lukt."""
+    data = path.read_bytes()
+    if data[:8] == b'\x89PNG\r\n\x1a\n':
+        return int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')
+    i = 2
+    while i < len(data) - 9:
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            return int.from_bytes(data[i + 7:i + 9], 'big'), int.from_bytes(data[i + 5:i + 7], 'big')
+        i += 2 + int.from_bytes(data[i + 2:i + 4], 'big')
+    return 0, 0
+
+
 def img(name, lang, alt='', cls='', eager=False):
     c = f' class="{cls}"' if cls else ''
     load = ' fetchpriority="high"' if eager else ' loading="lazy"'
@@ -518,7 +536,9 @@ def img(name, lang, alt='', cls='', eager=False):
         w = jpg_width(ROOT / 'assets' / 'foto' / name)
         if w > 1200:
             srcset = f' srcset="{rel(lang)}assets/foto/1200/{name} 1200w, {rel(lang)}assets/foto/{name} {w}w" sizes="100vw"'
-    return f'<img src="{rel(lang)}assets/foto/{name}"{srcset} alt="{alt}"{c}{load} decoding="async">'
+    w, h = img_size(ROOT / 'assets' / 'foto' / name)
+    dims = f' width="{w}" height="{h}"' if w and h else ''
+    return f'<img src="{rel(lang)}assets/foto/{name}"{srcset} alt="{alt}"{dims}{c}{load} decoding="async">'
 
 
 def org(lang):
@@ -696,7 +716,7 @@ def loc(v, lang):
 def jobs(lang):
     rows = ''
     for p in PROJECTEN:
-        ph = img(p['img'], lang, loc(p['naam'], lang)) if p['img'] else f'<img class="lg" src="{rel(lang)}assets/foto/logo.png" alt="" loading="lazy">'
+        ph = img(p['img'], lang, loc(p['naam'], lang)) if p['img'] else f'<img class="lg" src="{rel(lang)}assets/foto/logo.png" alt="" width="1600" height="457" loading="lazy">'
         rows += f'<div class="job"><div class="ph">{ph}</div><h3>{loc(p["naam"], lang)}</h3><p>{p[lang]}</p><span class="m">{p["jaar"]}</span></div>'
     return f'<div class="jobs rv">{rows}</div>'
 
@@ -714,6 +734,15 @@ ALT = {
     'podium': {'nl': 'Podium met rode lichtbundels boven een vol publiek', 'de': 'Bühne mit roten Lichtstrahlen über vollem Publikum', 'en': 'Stage with red light beams above a packed crowd'},
     'lichtshow': {'nl': 'Lichtshow boven het publiek', 'de': 'Lichtshow über dem Publikum', 'en': 'Light show above the crowd'},
     'bus': {'nl': 'De oude GTF-bus met hoorns op het dak', 'de': 'Der alte GTF-Bus mit Hörnern auf dem Dach', 'en': 'The old GTF van with horns on the roof'},
+}
+
+# Beschrijving van foto's in nieuwsgalerijen (alleen wat er te zien is)
+ALT_FOTO = {
+    'sc-14.jpg': {'nl': 'Artiest op het podium onder paars licht en LED-lampen aan truss', 'de': 'Künstler auf der Bühne unter violettem Licht und LED-Scheinwerfern an Traversen', 'en': 'Performer on stage under purple light and LED fixtures on truss'},
+    'sc-15.jpg': {'nl': 'Artiest op het podium in blauw en rood licht', 'de': 'Künstler auf der Bühne in blauem und rotem Licht', 'en': 'Performer on stage in blue and red light'},
+    'sc-18.jpg': {'nl': 'DJ op het podium met witte lichtbundels door de rook', 'de': 'DJ auf der Bühne mit weißen Lichtstrahlen im Nebel', 'en': 'DJ on stage with white light beams through haze'},
+    'sc-19.jpg': {'nl': 'Truss en een moving head in blauw licht', 'de': 'Traversen und ein Moving Head in blauem Licht', 'en': 'Truss and a moving head in blue light'},
+    'sc-29.jpg': {'nl': 'Stroboscopen en spots aan truss in oranje licht', 'de': 'Stroboskope und Scheinwerfer an Traversen in orangem Licht', 'en': 'Strobes and spots on truss in orange light'},
 }
 
 
@@ -932,7 +961,7 @@ def artikel(lang, a):
     {''.join(f'<p>{p}</p>' for p in alinea)}
     <div class="btns" style="margin-top:40px"><a class="btn ghost" href="{url('nieuws', lang, lang)}">← {u["terug"]}</a><a class="btn" href="{url('contact', lang, lang)}">{u["cta"]}</a></div>
   </div>
-  {f'<div class="gallery rv">{"".join(img(f, lang) for f in a["gallery"])}</div>' if a["gallery"] else ''}
+  {f'<div class="gallery rv">{"".join(img(f, lang, ALT_FOTO.get(f, {}).get(lang, "")) for f in a["gallery"])}</div>' if a["gallery"] else ''}
   {credit}
 </section>
 
@@ -1029,7 +1058,7 @@ def privacy():
 
 def notfound():
     body = '''<section class="phero">
-  <img src="/gtf-franzen-site/assets/foto/takels.jpg" alt="">
+  <img src="/gtf-franzen-site/assets/foto/takels.jpg" alt="" width="2400" height="1600">
   <div class="t pad">
     <p class="crumb m">404</p>
     <h1 class="x">Deze pagina<br>bestaat niet.</h1>
@@ -1061,8 +1090,9 @@ REDIRECTS = {
 
 def redirects():
     for old, new in REDIRECTS.items():
+        taal = old.split('-')[0] if old.startswith(('de-', 'en-')) else 'nl'
         (ROOT / old).write_text(f'''<!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>GTF Franzen</title>
+<html lang="{taal}"><head><meta charset="utf-8"><title>GTF Franzen</title>
 <link rel="canonical" href="{BASE}{new.split('#')[0].replace('index.html', '')}">
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url={new}">
