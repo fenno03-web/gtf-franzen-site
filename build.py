@@ -687,10 +687,18 @@ def news_cards(lang, n=3):
     return f'<div class="news">{out}</div>'
 
 
+# Alt-teksten van foto's die op meer plekken staan, per taal
+ALT = {
+    'podium': {'nl': 'Podium met rode lichtbundels boven een vol publiek', 'de': 'Bühne mit roten Lichtstrahlen über vollem Publikum', 'en': 'Stage with red light beams above a packed crowd'},
+    'lichtshow': {'nl': 'Lichtshow boven het publiek', 'de': 'Lichtshow über dem Publikum', 'en': 'Light show above the crowd'},
+    'bus': {'nl': 'De oude GTF-bus met hoorns op het dak', 'de': 'Der alte GTF-Bus mit Hörnern auf dem Dach', 'en': 'The old GTF van with horns on the roof'},
+}
+
+
 # ---------------------------------------------------------------- Home
 def home(lang):
     u, t = UI[lang], TXT[lang]
-    slides = [('sc-rood.jpg', 'Podium met rode lichtbundels boven een vol publiek'), ('faders.jpg', 'Faders van een mengtafel in rood en blauw licht'),
+    slides = [('sc-rood.jpg', ALT['podium'][lang]), ('faders.jpg', 'Faders van een mengtafel in rood en blauw licht'),
               ('linearray.jpg', 'Gevlogen line array in rood licht'), ('sc-03.jpg', 'Podium met paarse en groene lichtbundels')]
     sl = ''.join(f'<div class="sl{" on" if i == 0 else ""}">{img(f, lang, a if i == 0 else "", eager=(i == 0))}</div>' for i, (f, a) in enumerate(slides))
     dots = ''.join(f'<span{" class=\"on\"" if i == 0 else ""}></span>' for i in range(len(slides)))
@@ -731,7 +739,7 @@ def home(lang):
 </section>
 
 <section class="show">
-  {img('sc-beams.jpg', lang, 'Lichtshow boven het publiek')}
+  {img('sc-beams.jpg', lang, ALT['lichtshow'][lang])}
   <div class="pad lab"><span class="m"><span class="red">{u["live"]}</span> &nbsp;{t["show"]}</span><span class="m">{t["show_r"]} · {u["credit"]}</span></div>
 </section>
 
@@ -752,7 +760,7 @@ def home(lang):
 </section>
 
 <section class="roots">
-  <div class="img">{img('bus.jpg', lang, 'De oude GTF-bus met hoorns op het dak')}</div>
+  <div class="img">{img('bus.jpg', lang, ALT['bus'][lang])}</div>
   <div class="tx rv">
     <span class="m red">{t["roots_label"]}</span>
     <h2 class="x">{t["roots_kop"]}</h2>
@@ -919,7 +927,7 @@ def artikel(lang, a):
 def over(lang):
     u, t = UI[lang], TXT[lang]
     waarden = ''.join(f'<div class="rv"><b>{i + 1:02d}</b><h3>{h}</h3><p>{p}</p></div>' for i, (h, p) in enumerate(t['waarden']))
-    body = f'''{phero(lang, 'bus.jpg', t["over_h1"], t["over_h1"], t["over_sub"], label='±1960', alt='De oude GTF-bus met hoorns op het dak')}
+    body = f'''{phero(lang, 'bus.jpg', t["over_h1"], t["over_h1"], t["over_sub"], label='±1960', alt=ALT['bus'][lang])}
 
 <section class="sec pad">
   <div class="two">
